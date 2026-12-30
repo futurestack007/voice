@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Free Local Voice Cloning Tools (Replace ElevenLabs) — @FutureStack007</title>
+  <meta name="description" content="GitHub links, license traps, hardware notes, and setup commands for 5 free local alternatives to ElevenLabs curated by @FutureStack007." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0b0b0d; --surface:#14151a; --surface-2:#1b1d24; --border:rgba(255,255,255,0.12); --ink:#f5f5f7; --muted:#9ca3af; --amber:#ffc828; --red:#e5484d; --green:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:radial-gradient(circle at 50% 0%, #191a22 0%, var(--bg) 52%); color:var(--ink); font-family:"Inter",system-ui,sans-serif; line-height:1.5; min-height:100vh; }
+    .wrap { max-width:1080px; margin:0 auto; padding:40px 20px 80px; }
+    header { text-align:center; padding:24px 0 36px; }
+    .pill { display:inline-flex; align-items:center; gap:8px; font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--amber); border:1.5px solid rgba(255,200,40,0.45); background:rgba(255,200,40,0.08); padding:6px 14px; border-radius:999px; text-decoration:none; margin-bottom:18px; }
+    h1 { font-family:"Archivo Black",sans-serif; font-size:clamp(2rem,5vw,3.4rem); line-height:1.04; letter-spacing:-0.03em; margin-bottom:14px; }
+    h1 span { color:var(--amber); }
+    .sub { color:var(--muted); font-size:1.06rem; max-width:680px; margin:0 auto 24px; }
+    .price-strip { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:28px; }
+    .pstat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 16px; font-family:"JetBrains Mono",monospace; font-size:0.86rem; }
+    .pstat s { color:#f87171; }
+    .pstat strong { color:var(--green); }
+    .warn { background:rgba(229,72,77,0.12); border:1.5px solid var(--red); border-radius:14px; padding:16px 20px; margin-bottom:28px; font-size:0.94rem; }
+    .warn b { background:var(--red); color:#fff; font-family:"JetBrains Mono",monospace; font-size:12px; padding:3px 9px; border-radius:6px; margin-right:8px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:18px; }
+    .card { background:var(--surface); border:1.5px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:14px; }
+    .card.top { border-color:rgba(255,200,40,0.45); }
+    .head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .rank-wrap { display:flex; align-items:center; gap:14px; }
+    .rank { font-family:"Archivo Black",sans-serif; font-size:1.3rem; background:var(--amber); color:#0b0b0d; padding:6px 13px; border-radius:10px; line-height:1; }
+    .name { font-size:1.3rem; font-weight:800; }
+    .repo { font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--muted); text-decoration:none; }
+    .repo:hover { color:var(--amber); }
+    .badges { display:flex; flex-wrap:wrap; gap:8px; }
+    .badge { font-family:"JetBrains Mono",monospace; font-size:12px; padding:5px 10px; border-radius:999px; border:1px solid rgba(255,200,40,0.35); color:var(--amber); background:rgba(255,200,40,0.1); }
+    .badge.lic { border-color:rgba(34,197,94,0.4); color:#86efac; background:rgba(34,197,94,0.1); }
+    .badge.caution { border-color:rgba(229,72,77,0.45); color:#fecaca; background:rgba(229,72,77,0.14); }
+    .honest { background:rgba(229,72,77,0.12); border-left:3px solid var(--red); padding:10px 14px; border-radius:6px; font-size:0.9rem; color:#fecaca; }
+    .honest b { color:#fff; font-family:"JetBrains Mono",monospace; font-size:11px; margin-right:8px; }
+    .cmd { display:flex; align-items:center; gap:10px; background:#0d0e12; border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+    .cmd code { font-family:"JetBrains Mono",monospace; font-size:12px; color:#e5e7eb; flex:1; overflow-x:auto; white-space:nowrap; }
+    .copy { background:var(--amber); color:#0b0b0d; border:none; border-radius:7px; padding:7px 14px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; cursor:pointer; }
+    .copy.ok { background:var(--green); }
+    .ffmpeg-box { margin-top:28px; background:linear-gradient(135deg,#1b180e 0%,#14151a 100%); border:2px solid rgba(255,200,40,0.5); border-radius:16px; padding:22px 24px; }
+    footer { margin-top:48px; padding-top:22px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:0.88rem; }
+    footer a { color:var(--amber); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="pill" href="https://futurestack007.github.io/skills/">← Also see: 10 Free Claude Skills</a>
+      <h1>5 Free Local Voice Cloning Tools vs. <span>ElevenLabs</span></h1>
+      <p class="sub">Zero per-character fees. Verified Dec 2026 GitHub stars, exact license catches, and local mastering command — curated by <strong>@FutureStack007</strong>.</p>
+      <div class="price-strip">
+        <div class="pstat">ElevenLabs Starter <s>$6/mo</s></div>
+        <div class="pstat">Creator <s>$22/mo</s></div>
+        <div class="pstat">Pro <s>$99/mo</s></div>
+        <div class="pstat">Scale <s>$299/mo</s></div>
+        <div class="pstat">Local Tools: <strong>$0/mo</strong></div>
+      </div>
+    </header>
+
+    <div class="warn"><b>ETHICS &amp; LICENSE</b>Only clone voices you own or have explicit permission to use. Always verify the exact model-weight license before monetizing client work.</div>
+
+    <main class="grid" id="grid"></main>
+
+    <section class="ffmpeg-box">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);margin-bottom:8px;">BROADCAST MASTERING ONE-LINER (-14 LUFS / -1 dBTP)</div>
+      <div class="cmd">
+        <code>ffmpeg -i raw.wav -af "highpass=f=75,loudnorm=I=-14:TP=-1.0:LRA=7" -ar 48000 master.wav</code>
+        <button class="copy" data-cmd='ffmpeg -i raw.wav -af "highpass=f=75,loudnorm=I=-14:TP=-1.0:LRA=7" -ar 48000 master.wav'>Copy</button>
+      </div>
+    </section>
+
+    <footer>
+      Curated by <a href="https://www.youtube.com/@FutureStack007" target="_blank" rel="noopener">@FutureStack007</a> · Prices &amp; stars verified Dec 2026. Check each repository's README for latest install notes.
+    </footer>
+  </div>
+
+  <script>
+    const TOOLS = [
+      { rank:5, name:"F5-TTS", repo:"SWivid/F5-TTS", url:"https://github.com/SWivid/F5-TTS", stars:"~15.8K ★", lic:"Code: MIT · Weights: CC-BY-NC-4.0", caution:true,
+        desc:"Lightweight zero-shot cloning starter that runs fast on modest hardware with natural cadence.",
+        honest:"Popular v1 Base pre-trained weights carry CC-BY-NC-4.0 (non-commercial). Check exact checkpoint terms before client or commercial monetization.",
+        cmd:"git clone https://github.com/SWivid/F5-TTS.git" },
+      { rank:4, name:"Chatterbox (incl. Turbo)", repo:"resemble-ai/chatterbox", url:"https://github.com/resemble-ai/chatterbox", stars:"~29.4K ★", lic:"MIT (code + weights)", caution:false,
+        desc:"350M Turbo model with native inline reaction tags: [laugh], [chuckle], [sigh], [groan], [gasp], [clear throat].",
+        honest:"Resemble AI retired commercial ops in mid-2026 to focus on AI detection, so the MIT repo is archived — still runs free locally, just no active official updates.",
+        cmd:"git clone https://github.com/resemble-ai/chatterbox.git" },
+      { rank:3, name:"Fish Speech", repo:"fishaudio/fish-speech", url:"https://github.com/fishaudio/fish-speech", stars:"~34.4K ★", lic:"Fish Community License", caution:true,
+        desc:"Battle-tested expressive cloning with strong multilingual prosody and few-second reference audio support.",
+        honest:"Internal commercial self-hosting is free only under $500,000/yr gross revenue, and you cannot resell it as an external API/SaaS without a commercial license.",
+        cmd:"git clone https://github.com/fishaudio/fish-speech.git" },
+      { rank:2, name:"Voicebox (+ Qwen3-TTS 1.7B)", repo:"jamiepine/voicebox", url:"https://github.com/jamiepine/voicebox", stars:"~50K+ ★", lic:"MIT core", caution:false, top:true,
+        desc:"Local-first desktop voice studio wrapping Qwen3-TTS (github.com/QwenLM/Qwen3-TTS) and Chatterbox Turbo with voice profiles, timeline editor, Metal/CUDA/CPU support, and REST API.",
+        honest:"Qwen3-TTS 1.7B Base ignores [laugh]/[sigh] tags (record multi-mood reference clips or splice Chatterbox lines). Packaged installers may bundle third-party GPL components.",
+        cmd:"git clone https://github.com/jamiepine/voicebox.git" },
+      { rank:1, name:"VoiceStudio", repo:"debpalash/VoiceStudio", url:"https://github.com/debpalash/VoiceStudio", stars:"~134K+ ★", lic:"AGPL-3.0", caution:true, top:true,
+        desc:"6-in-1 local ElevenLabs replacement: voice cloning, voice design, video dubbing across 646 languages, live dictation, speech-to-text, and audiobook narration.",
+        honest:"App code is AGPL-3.0 (modifying and hosting as a public service requires open-sourcing changes). Individual model weights carry their own separate licenses.",
+        cmd:"git clone https://github.com/debpalash/VoiceStudio.git" }
+    ];
+
+    document.getElementById("grid").innerHTML = TOOLS.map(t => `
+      <article class="card ${t.top ? 'top' : ''}">
+        <div class="head">
+          <div class="rank-wrap">
+            <div class="rank">#${t.rank}</div>
+            <div><div class="name">${t.name}</div><a class="repo" href="${t.url}" target="_blank" rel="noopener">${t.repo} ↗</a></div>
+          </div>
+          <div class="badges"><span class="badge">${t.stars}</span><span class="badge ${t.caution ? 'caution' : 'lic'}">${t.lic}</span></div>
+        </div>
+        <p>${t.desc}</p>
+        <div class="honest"><b>HONEST NOTE</b>${t.honest}</div>
+        <div class="cmd"><code>${t.cmd}</code><button class="copy" data-cmd="${t.cmd}">Copy</button></div>
+      </article>
+    `).join("");
+
+    document.querySelectorAll(".copy").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(btn.dataset.cmd); } catch {}
+        btn.textContent = "Copied!"; btn.classList.add("ok");
+        setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("ok"); }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
